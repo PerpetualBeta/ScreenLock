@@ -27,23 +27,10 @@ struct ScreenLockSettingsContent: View {
             )
         }
 
-        Section("Permissions") {
-            HStack {
-                Text("Accessibility")
-                Spacer()
-                if AXIsProcessTrusted() {
-                    Label("Granted", systemImage: "checkmark.circle.fill")
-                        .foregroundStyle(.green)
-                        .font(.caption)
-                } else {
-                    Button("Grant Access") {
-                        let opts = [kAXTrustedCheckOptionPrompt.takeRetainedValue(): true] as CFDictionary
-                        AXIsProcessTrustedWithOptions(opts)
-                    }
-                    .font(.caption)
-                }
-            }
-        }
+        AccessibilityPermissionSettings(
+            appName: "ScreenLock",
+            purpose: "listens for the global hotkey that starts the screen saver, so it needs the full grant."
+        )
 
         MenuBarVisibilitySettings()
 
